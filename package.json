@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
-    "setup:content": "bash scripts/setup-content.sh"
+    "setup:content": "bash scripts/setup-content.sh",
+    "deploy": "astro build && wrangler pages deploy dist --project-name=journey"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
@@ -21,6 +22,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.9",
+    "wrangler": "^3.90.0"
   }
 }
