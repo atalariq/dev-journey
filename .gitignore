@@ -1,0 +1,19 @@
+# build output
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# content symlinks (point into private ~/Grimoire — never commit content)
+src/content/log
+src/content/notes
+
+# env / local
+.env
+.env.production
+.dev.vars
+.wrangler/
+
+# os / editor
+.DS_Store
