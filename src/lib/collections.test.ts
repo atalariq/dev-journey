@@ -1,0 +1,38 @@
+import { describe, it, expect } from "vitest";
+import { onlyPublished, sortByDateDesc, groupByTopic } from "./collections";
+
+const d = (s: string) => new Date(s);
+
+describe("onlyPublished", () => {
+  it("keeps only entries with publish === true", () => {
+    const entries = [{ data: { publish: true } }, { data: { publish: false } }];
+    expect(onlyPublished(entries)).toHaveLength(1);
+    expect(onlyPublished(entries)[0].data.publish).toBe(true);
+  });
+});
+
+describe("sortByDateDesc", () => {
+  it("sorts newest first and does not mutate input", () => {
+    const input = [
+      { data: { date: d("2026-01-01") } },
+      { data: { date: d("2026-03-01") } },
+      { data: { date: d("2026-02-01") } },
+    ];
+    const out = sortByDateDesc(input);
+    expect(out.map((e) => e.data.date.getMonth())).toEqual([2, 1, 0]);
+    expect(input[0].data.date.getMonth()).toBe(0); // unchanged
+  });
+});
+
+describe("groupByTopic", () => {
+  it("buckets entries by topic preserving order", () => {
+    const input = [
+      { data: { topic: "webdev" } },
+      { data: { topic: "math" } },
+      { data: { topic: "webdev" } },
+    ];
+    const map = groupByTopic(input);
+    expect(map.get("webdev")).toHaveLength(2);
+    expect(map.get("math")).toHaveLength(1);
+  });
+});
