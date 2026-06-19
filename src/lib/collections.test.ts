@@ -19,8 +19,20 @@ describe("sortByDateDesc", () => {
       { data: { date: d("2026-02-01") } },
     ];
     const out = sortByDateDesc(input);
-    expect(out.map((e) => e.data.date.getMonth())).toEqual([2, 1, 0]);
-    expect(input[0].data.date.getMonth()).toBe(0); // unchanged
+    expect(out.map((e) => (e.data.date as Date).getMonth())).toEqual([2, 1, 0]);
+    expect((input[0].data.date as Date).getMonth()).toBe(0); // unchanged
+  });
+
+  it("sorts undated entries last", () => {
+    const input = [
+      { data: { date: d("2026-02-01") } },
+      { data: { date: undefined } },
+      { data: { date: d("2026-01-01") } },
+    ];
+    const out = sortByDateDesc(input);
+    expect(out[0].data.date?.valueOf()).toBe(d("2026-02-01").valueOf());
+    expect(out[1].data.date?.valueOf()).toBe(d("2026-01-01").valueOf());
+    expect(out[2].data.date).toBeUndefined();
   });
 });
 
