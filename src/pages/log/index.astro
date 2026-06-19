@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import { onlyPublished, sortByDateDesc } from '../../lib/collections';
+import ProseLayout from '../../layouts/ProseLayout.astro';
+
+const logs = sortByDateDesc(onlyPublished(await getCollection('log')));
+---
+<ProseLayout title="Log — Journey" description="Jurnal mingguan perjalanan belajar.">
+  <h1>Log Mingguan</h1>
+  <ul class="log-list">
+    {logs.map((entry) => (
+      <li>
+        <a href={`/log/${entry.id}/`}>{entry.data.title}</a>
+        <p class="muted">
+          <time datetime={entry.data.date!.toISOString()}>
+            {entry.data.date!.toLocaleDateString('id-ID', { dateStyle: 'long' })}
+          </time>
+          {entry.data.summary && <> · {entry.data.summary}</>}
+        </p>
+      </li>
+    ))}
+  </ul>
+</ProseLayout>
+
+<style>
+  .log-list { list-style: none; padding: 0; }
+  .log-list li { margin-block: var(--space-l); }
+  .log-list a { font-size: var(--step-1); font-weight: 600; text-decoration: none; }
+</style>

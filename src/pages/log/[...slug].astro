@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import { onlyPublished } from '../../lib/collections';
+import ProseLayout from '../../layouts/ProseLayout.astro';
+
+export async function getStaticPaths() {
+  const logs = onlyPublished(await getCollection('log'));
+  return logs.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<ProseLayout title={entry.data.title!} description={entry.data.summary}>
+  <p class="muted">
+    <time datetime={entry.data.date!.toISOString()}>
+      {entry.data.date!.toLocaleDateString('id-ID', { dateStyle: 'long' })}
+    </time>
+    {entry.data.week && <> · Minggu {entry.data.week}</>}
+  </p>
+  <h1>{entry.data.title}</h1>
+  <Content />
+</ProseLayout>
