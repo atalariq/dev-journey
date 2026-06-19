@@ -1,9 +1,64 @@
 ---
+import { getCollection } from 'astro:content';
+import { onlyPublished, sortByDateDesc } from '../lib/collections';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const logs = sortByDateDesc(onlyPublished(await getCollection('log')));
+const notes = sortByDateDesc(onlyPublished(await getCollection('notes')));
+const latestLog = logs[0];
+const featured = notes.slice(0, 3);
 ---
-<BaseLayout title="Journey" description="Learning journey">
-  <div class="measure stack" style="margin-inline:auto; padding:var(--space-xl) var(--space-l)">
-    <h1>Journey</h1>
-    <p>Design system smoke test. Toggle the theme in the header.</p>
+<BaseLayout title="Journey — Atalariq" description="Jurnal mingguan dan catatan dari perjalanan belajar.">
+  <div class="home measure stack">
+    <section class="intro stack">
+      <h1>Journey</h1>
+      <p>
+        Jurnal mingguan dan catatan praktis dari perjalanan belajar dan karier.
+        Ditulis pelan-pelan, ditata seperti taman.
+      </p>
+    </section>
+
+    {latestLog && (
+      <section class="stack">
+        <h2>Log terbaru</h2>
+        <a class="card-link" href={`/log/${latestLog.id}/`}>
+          <strong>{latestLog.data.title}</strong>
+          <span class="muted">{latestLog.data.summary}</span>
+        </a>
+        <a href="/log" class="muted">semua log →</a>
+      </section>
+    )}
+
+    {featured.length > 0 && (
+      <section class="stack">
+        <h2>Catatan pilihan</h2>
+        <ul class="note-list">
+          {featured.map((note) => (
+            <li>
+              <a href={`/notes/${note.id}/`}>{note.data.title}</a>
+              {note.data.description && <p class="muted">{note.data.description}</p>}
+            </li>
+          ))}
+        </ul>
+        <a href="/notes" class="muted">semua catatan →</a>
+      </section>
+    )}
   </div>
 </BaseLayout>
+
+<style>
+  .home { margin-inline: auto; padding: var(--space-2xl) var(--space-l); }
+  .home section + section { margin-block-start: var(--space-2xl); }
+  .card-link {
+    display: block;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-m);
+    text-decoration: none;
+    background: var(--color-surface);
+  }
+  .card-link strong { display: block; font-size: var(--step-1); }
+  .note-list { list-style: none; padding: 0; }
+  .note-list li { margin-block: var(--space-m); }
+  .note-list a { font-weight: 600; text-decoration: none; }
+</style>
