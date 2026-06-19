@@ -1,0 +1,23 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+---
+<header class="site-header">
+  <a href="/" class="brand">journey</a>
+  <nav>
+    <a href="/log">log</a>
+    <a href="/notes">notes</a>
+    <ThemeToggle />
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-m) var(--space-l);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .brand { font-weight: 700; text-decoration: none; }
+  nav { display: flex; gap: var(--space-m); align-items: center; }
+</style>
