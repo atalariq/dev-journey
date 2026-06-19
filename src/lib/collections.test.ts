@@ -47,4 +47,15 @@ describe("groupByTopic", () => {
     expect(map.get("webdev")).toHaveLength(2);
     expect(map.get("math")).toHaveLength(1);
   });
+
+  it("groups entries with undefined topic under 'untagged'", () => {
+    const input = [
+      { data: { topic: "webdev" } },
+      { data: { topic: undefined } },
+      { data: { topic: undefined } },
+    ];
+    const map = groupByTopic(input);
+    expect(map.get("untagged")).toHaveLength(2);
+    expect(map.get("webdev")).toHaveLength(1);
+  });
 });

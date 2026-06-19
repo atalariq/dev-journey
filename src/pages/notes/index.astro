@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import { onlyPublished, groupByTopic, sortByDateDesc } from '../../lib/collections';
+import ProseLayout from '../../layouts/ProseLayout.astro';
+
+const notes = sortByDateDesc(onlyPublished(await getCollection('notes')));
+const byTopic = groupByTopic(notes);
+const topics = [...byTopic.keys()].sort();
+---
+<ProseLayout title="Notes — Journey" description="Catatan praktis, dikelompokkan per topik.">
+  <h1>Notes</h1>
+  {topics.length === 0 && <p class="muted">Belum ada catatan yang dipublikasikan.</p>}
+  {topics.map((topic) => (
+    <section>
+      <h2>{topic}</h2>
+      <ul class="note-list">
+        {byTopic.get(topic)!.map((entry) => (
+          <li>
+            <a href={`/notes/${entry.id}/`}>{entry.data.title}</a>
+            {entry.data.status && <span class="badge">{entry.data.status}</span>}
+            {entry.data.description && <p class="muted">{entry.data.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</ProseLayout>
+
+<style>
+  .note-list { list-style: none; padding: 0; }
+  .note-list li { margin-block: var(--space-m); }
+  .note-list a { font-size: var(--step-1); font-weight: 600; text-decoration: none; }
+  .badge {
+    font-size: var(--step--1);
+    color: var(--color-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0 var(--space-2xs);
+    margin-left: var(--space-xs);
+  }
+</style>

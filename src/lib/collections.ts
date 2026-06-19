@@ -14,15 +14,17 @@ export function sortByDateDesc<T extends { data: { date?: Date } }>(
   );
 }
 
-/** Bucket entries by their `topic`, preserving first-seen order. */
-export function groupByTopic<T extends { data: { topic: string } }>(
+/** Bucket entries by their `topic`, preserving first-seen order.
+ *  Entries with no topic are filed under `'untagged'`. */
+export function groupByTopic<T extends { data: { topic?: string } }>(
   entries: T[],
 ): Map<string, T[]> {
   const map = new Map<string, T[]>();
   for (const entry of entries) {
-    const bucket = map.get(entry.data.topic);
+    const key = entry.data.topic ?? "untagged";
+    const bucket = map.get(key);
     if (bucket) bucket.push(entry);
-    else map.set(entry.data.topic, [entry]);
+    else map.set(key, [entry]);
   }
   return map;
 }
