@@ -1,5 +1,5 @@
 {
-  "name": "journey",
+  "name": "dev-journey",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -12,7 +12,7 @@
     "astro": "astro",
     "test": "vitest run",
     "setup:content": "bash scripts/setup-content.sh",
-    "deploy": "astro build && wrangler pages deploy dist --project-name=journey"
+    "deploy": "astro build && wrangler pages deploy dist --project-name=dev-journey"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",

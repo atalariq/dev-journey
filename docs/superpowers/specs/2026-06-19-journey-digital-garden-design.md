@@ -59,7 +59,7 @@ code**; content never leaves Grimoire.
 ├── Learning/ Playground/ Inbox/ Meta/   # private, never symlinked
 └── ...
 
-~/Repos/journey/            # public repo — Astro code only, NO content committed
+~/Repos/dev-journey/            # public repo — Astro code only, NO content committed
 └── src/content/
     ├── log    -> symlink -> ~/Grimoire/Logs/Weekly
     └── notes  -> symlink -> ~/Grimoire/Notes
@@ -73,7 +73,7 @@ handles folder-level privacy; `publish` handles per-file readiness.
 
 ### Build & deploy: local build + Wrangler (NOT CF git integration)
 
-Cloudflare cloud-build checks out only the `journey` repo, where the symlinks
+Cloudflare cloud-build checks out only the `dev-journey` repo, where the symlinks
 **don't resolve** (Grimoire absent). Therefore:
 
 - `astro build` runs **locally**, where symlinks resolve to real Grimoire files.
@@ -82,8 +82,8 @@ Cloudflare cloud-build checks out only the `journey` repo, where the symlinks
 
 Consequences (all desirable here):
 
-- Content stays inside the private Grimoire repo; nothing is committed to `journey`.
-- The `journey` repo can be **public** (code-only, portfolio-friendly) while
+- Content stays inside the private Grimoire repo; nothing is committed to `dev-journey`.
+- The `dev-journey` repo can be **public** (code-only, portfolio-friendly) while
   content stays private.
 - **Zero sync step** — symlink is the single source.
 - Deploy is a deliberate act, matching the weekly publish cadence and the
@@ -198,10 +198,10 @@ OG images, tag pages.
 
 ## 8. Repo Strategy
 
-New repo `journey` (public, code-only). The old `~/Repos/digital-garden` (Quartz)
+New repo `dev-journey` (public, code-only). The old `~/Repos/digital-garden` (Quartz)
 is archived as a Quartz-era keepsake. Fresh git history.
 
-The spec lives in the `journey` repo's `docs/` once scaffolded (carried over from
+The spec lives in the `dev-journey` repo's `docs/` once scaffolded (carried over from
 its temporary home in `digital-garden/docs/`).
 
 ---
@@ -212,13 +212,13 @@ Grimoire's context files currently reference `~/Repos/digital-garden` and a
 **copy/adapt** publishing flow. Update them to the new symlink model:
 
 - **`~/Grimoire/CLAUDE.md`** — "Publishing Outlets": replace `~/Repos/digital-garden`
-  with `~/Repos/journey` (`journey.atalariq.dev`); change the flow from
+  with `~/Repos/dev-journey` (`journey.atalariq.dev`); change the flow from
   "copy/adapt to digital-garden" to "**`Logs/Weekly` + `Notes` are symlinked
   directly into the journey repo — no copy step**". Keep `published_url` /
   `published_at` frontmatter convention.
 - **`~/Grimoire/HOME.md`** — same "Publishing Outlets" + "Flow" updates; document
   that publishing = drop a polished note in `Notes/` (or `Logs/Weekly`) and run
-  `npm run deploy` from `~/Repos/journey`.
+  `npm run deploy` from `~/Repos/dev-journey`.
 - **`~/Grimoire/AGENTS.md`** — if it references the old repo path, update; note
   that `Logs/Weekly` and `Notes` are the publicly-visible (symlinked) folders.
 

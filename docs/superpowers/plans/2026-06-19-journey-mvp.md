@@ -4,7 +4,7 @@
 
 **Goal:** Stand up a from-scratch Astro site (`journey.atalariq.dev`) that publishes weekly journal entries (and a minimal notes section) sourced via symlink from the private `~/Grimoire` vault, deployed manually to Cloudflare Pages.
 
-**Architecture:** A code-only public repo `~/Repos/journey`. Content lives in `~/Grimoire` and is exposed to Astro through two symlinks under `src/content/`. Astro 5 content collections (`glob()` loader) read the symlinked dirs; publishing is opt-in via `publish: true` frontmatter, enforced at the schema layer. The site is statically built **locally** (where symlinks resolve) and deployed with `wrangler pages deploy dist`. A plain-CSS design-token system (`@layer` + custom properties) provides a typography-first reading experience with a no-flash dark-mode toggle.
+**Architecture:** A code-only public repo `~/Repos/dev-journey`. Content lives in `~/Grimoire` and is exposed to Astro through two symlinks under `src/content/`. Astro 5 content collections (`glob()` loader) read the symlinked dirs; publishing is opt-in via `publish: true` frontmatter, enforced at the schema layer. The site is statically built **locally** (where symlinks resolve) and deployed with `wrangler pages deploy dist`. A plain-CSS design-token system (`@layer` + custom properties) provides a typography-first reading experience with a no-flash dark-mode toggle.
 
 **Tech Stack:** Bun 1.3.x (runtime + package manager), Astro 5 + TypeScript, `@astrojs/sitemap`, `@astrojs/rss`, Vitest (pure-logic tests), Wrangler (deploy).
 
@@ -13,7 +13,7 @@
 - **Runtime/PM:** Bun (`bun`, `bunx`) — NOT node/npm. Bun 1.3.14 confirmed installed.
 - **Framework:** Astro 5, strict TypeScript.
 - **Site URL (verbatim):** `https://journey.atalariq.dev`
-- **CF Pages project name (verbatim):** `journey`
+- **CF Pages project name (verbatim):** `dev-journey`
 - **Publishing is opt-in:** an entry is built only if frontmatter `publish: true`. Absent/`false` ⇒ not built. Default is `false`.
 - **Only `~/Grimoire/Logs/Weekly` and `~/Grimoire/Notes` are exposed** (via symlink). Nothing else in Grimoire may be reachable by the build.
 - **Repo is public and code-only:** no content committed. Symlinks and build artifacts are git-ignored; content is reproduced on a fresh clone via `scripts/setup-content.sh`.
@@ -26,7 +26,7 @@
 ## File Structure
 
 ```
-~/Repos/journey/
+~/Repos/dev-journey/
 ├── package.json                 # scripts: dev, build, preview, deploy, test; deps
 ├── astro.config.mjs             # site URL, sitemap integration
 ├── tsconfig.json                # extends astro/tsconfigs/strict
@@ -74,30 +74,30 @@
 
 **Files:**
 
-- Create: `~/Repos/journey/` (Astro project), `.gitignore`, `README.md`
-- Create: `~/Repos/journey/docs/superpowers/specs/2026-06-19-journey-digital-garden-design.md` (carried over)
-- Create: `~/Repos/journey/docs/superpowers/plans/2026-06-19-journey-mvp.md` (carried over)
+- Create: `~/Repos/dev-journey/` (Astro project), `.gitignore`, `README.md`
+- Create: `~/Repos/dev-journey/docs/superpowers/specs/2026-06-19-journey-digital-garden-design.md` (carried over)
+- Create: `~/Repos/dev-journey/docs/superpowers/plans/2026-06-19-journey-mvp.md` (carried over)
 - Modify: `astro.config.mjs`, `package.json`
 
 **Interfaces:**
 
-- Produces: a buildable Astro project at `~/Repos/journey` with `site: 'https://journey.atalariq.dev'`; scripts `dev`, `build`, `preview` available via `bun run`.
+- Produces: a buildable Astro project at `~/Repos/dev-journey` with `site: 'https://journey.atalariq.dev'`; scripts `dev`, `build`, `preview` available via `bun run`.
 
 - [ ] **Step 1: Scaffold the Astro project with Bun**
 
 ```bash
 cd ~/Repos
 bun create astro@latest journey -- --template minimal --no-install --no-git --typescript strict --yes
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun install
 ```
 
-Expected: project created at `~/Repos/journey`, `bun install` completes, `node_modules/` present.
+Expected: project created at `~/Repos/dev-journey`, `bun install` completes, `node_modules/` present.
 
 - [ ] **Step 2: Initialize git**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 git init
 git branch -m main
 ```
@@ -146,7 +146,7 @@ export default defineConfig({
 - [ ] **Step 5: Carry over the spec and this plan**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 mkdir -p docs/superpowers/specs docs/superpowers/plans
 cp ~/Repos/digital-garden/docs/superpowers/specs/2026-06-19-journey-digital-garden-design.md docs/superpowers/specs/
 cp ~/Repos/digital-garden/docs/superpowers/plans/2026-06-19-journey-mvp.md docs/superpowers/plans/
@@ -190,7 +190,7 @@ symlinks only resolve where `~/Grimoire` is present.
 - [ ] **Step 7: Verify the scaffold builds and commit**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun run build
 ````
 
@@ -804,7 +804,7 @@ link "$GRIMOIRE/Notes"       "$ROOT/src/content/notes"
 - [ ] **Step 7: Create the symlinks**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun run setup:content
 ls -l src/content
 ```
@@ -865,7 +865,7 @@ publish: true
 - [ ] **Step 9: Verify the build picks up exactly the published entries**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bunx astro sync
 bun run build
 ```
@@ -985,7 +985,7 @@ const { Content } = await render(entry);
 - [ ] **Step 4: Build and verify the log routes exist**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun run build
 ls dist/log dist/log/2026-w24 2>/dev/null || ls dist/log
 ```
@@ -1090,7 +1090,7 @@ const { Content } = await render(entry);
 - [ ] **Step 3: Build, verify, type-check, commit**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun run build
 bunx astro check
 ```
@@ -1186,7 +1186,7 @@ const featured = notes.slice(0, 3);
 - [ ] **Step 2: Build, verify, commit**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun run build
 bunx astro check
 ```
@@ -1216,7 +1216,7 @@ git commit -m "feat: home page with latest log and featured notes"
 - [ ] **Step 1: Install integrations**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun add @astrojs/rss
 bunx astro add sitemap --yes
 ```
@@ -1265,7 +1265,7 @@ export async function GET(context: APIContext) {
 - [ ] **Step 4: Build and verify feed + sitemap**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun run build
 ls dist/rss.xml dist/sitemap-index.xml
 ```
@@ -1290,21 +1290,21 @@ git commit -m "feat: RSS feed and sitemap"
 
 **Interfaces:**
 
-- Produces: `bun run deploy` = local build + `wrangler pages deploy dist` to the `journey` project.
+- Produces: `bun run deploy` = local build + `wrangler pages deploy dist` to the `dev-journey` project.
 
 > **Outward-facing.** Steps 3–6 publish to the public internet and need an interactive Cloudflare login. Confirm with the user before running them. The user runs `wrangler login` and the domain step themselves.
 
 - [ ] **Step 1: Add wrangler and the deploy script**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun add -d wrangler
 ```
 
 Add to `package.json` `scripts`:
 
 ```json
-"deploy": "astro build && wrangler pages deploy dist --project-name=journey"
+"deploy": "astro build && wrangler pages deploy dist --project-name=dev-journey"
 ```
 
 - [ ] **Step 2: Commit the pipeline (no publish yet)**
@@ -1327,19 +1327,19 @@ Expected: browser opens, user authorizes, "Successfully logged in."
 - [ ] **Step 4: Create the Pages project (first deploy auto-creates it)**
 
 ```bash
-cd ~/Repos/journey
+cd ~/Repos/dev-journey
 bun run deploy
 ```
 
-Expected: build succeeds, `wrangler` uploads `dist/`, prints a `*.pages.dev` preview URL. If prompted to create the `journey` project, accept production branch `main`.
+Expected: build succeeds, `wrangler` uploads `dist/`, prints a `*.pages.dev` preview URL. If prompted to create the `dev-journey` project, accept production branch `main`.
 
 - [ ] **Step 5: Verify the deployed preview (manual)**
 
-Open the printed `https://journey.pages.dev` URL. Expected: home, `/log`, `/notes`, `/rss.xml` all load; theme toggle works.
+Open the printed `https://dev-journey.pages.dev` URL. Expected: home, `/log`, `/notes`, `/rss.xml` all load; theme toggle works.
 
 - [ ] **Step 6: Attach the custom domain (user, via Cloudflare dashboard)**
 
-In Cloudflare dashboard → Pages → `journey` → Custom domains → add `journey.atalariq.dev`. DNS is auto-created since the zone is on Cloudflare. Expected: `https://journey.atalariq.dev` serves the site after propagation.
+In Cloudflare dashboard → Pages → `dev-journey` → Custom domains → add `journey.atalariq.dev`. DNS is auto-created since the zone is on Cloudflare. Expected: `https://journey.atalariq.dev` serves the site after propagation.
 
 ---
 
@@ -1364,13 +1364,13 @@ Note the exact current wording of each "Publishing Outlets" / "Flow" section bef
 
 - [ ] **Step 2: Update `~/Grimoire/CLAUDE.md` "Publishing Outlets"**
 
-Replace references to `~/Repos/digital-garden` with `~/Repos/journey` (`journey.atalariq.dev`). Change the flow from "copy/adapt to digital-garden" to:
+Replace references to `~/Repos/digital-garden` with `~/Repos/dev-journey` (`journey.atalariq.dev`). Change the flow from "copy/adapt to digital-garden" to:
 
 ```markdown
-- `Logs/Weekly` and `Notes` are symlinked directly into ~/Repos/journey
+- `Logs/Weekly` and `Notes` are symlinked directly into ~/Repos/dev-journey
   (journey.atalariq.dev). There is no copy step.
 - Publish a piece by setting `publish: true` in its frontmatter, then run
-  `bun run deploy` from ~/Repos/journey.
+  `bun run deploy` from ~/Repos/dev-journey.
 - Keep the `published_url` / `published_at` frontmatter convention.
 ```
 
@@ -1381,17 +1381,17 @@ Apply the same outlet change, and document the flow:
 ```markdown
 Publishing = drop a polished note in `Notes/` (or a weekly entry in
 `Logs/Weekly/`), set `publish: true`, then run `bun run deploy` from
-~/Repos/journey. Only `Logs/Weekly` and `Notes` are publicly visible
+~/Repos/dev-journey. Only `Logs/Weekly` and `Notes` are publicly visible
 (they are the symlinked folders).
 ```
 
 - [ ] **Step 4: Update `~/Grimoire/AGENTS.md` (conditional)**
 
-If it references the old repo path, update to `~/Repos/journey` and add a note: "`Logs/Weekly` and `Notes` are the publicly-visible (symlinked) folders; everything else in Grimoire is private." If it has no such reference, leave it unchanged and record that in the task notes.
+If it references the old repo path, update to `~/Repos/dev-journey` and add a note: "`Logs/Weekly` and `Notes` are the publicly-visible (symlinked) folders; everything else in Grimoire is private." If it has no such reference, leave it unchanged and record that in the task notes.
 
 - [ ] **Step 5: Confirm with the user**
 
-Show the diffs of the three files for review. These are PKM edits, not a git commit in `journey` — confirm the user is satisfied. (Grimoire is not yet `git init`'d per the spec, so there is nothing to commit there.)
+Show the diffs of the three files for review. These are PKM edits, not a git commit in `dev-journey` — confirm the user is satisfied. (Grimoire is not yet `git init`'d per the spec, so there is nothing to commit there.)
 
 ---
 
