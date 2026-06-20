@@ -1,48 +1,20 @@
+@import "./tokens-base.css";
+
 @layer tokens {
   :root {
-    /* type scale (1.25 minor third) */
-    --font-sans:
-      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
-    --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-    --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-    --step-2: clamp(1.56rem, 1.4rem + 0.8vw, 2rem);
-    --step-3: clamp(1.95rem, 1.7rem + 1.25vw, 2.75rem);
+    /* text on --accent background (light: dark green bg → white text) */
+    --accent-fg: oklch(99% 0.016 95.2);
+  }
 
-    /* spacing scale */
-    --space-2xs: 0.25rem;
-    --space-xs: 0.5rem;
-    --space-s: 0.75rem;
-    --space-m: 1rem;
-    --space-l: 1.5rem;
-    --space-xl: 2.5rem;
-    --space-2xl: 4rem;
-
-    /* measure / radii / shadow */
-    --measure: 65ch;
-    --radius: 0.5rem;
-    --shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.06);
-
-    /* light palette */
-    --color-bg: hsl(40 30% 98%);
-    --color-surface: hsl(40 25% 95%);
-    --color-text: hsl(220 20% 18%);
-    --color-muted: hsl(220 12% 42%);
-    --color-border: hsl(220 14% 86%);
-    --color-accent: hsl(255 70% 55%);
-    --color-accent-fg: hsl(0 0% 100%);
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      /* text on --accent background (dark: light green bg → near-black text) */
+      --accent-fg: oklch(17% 0.002 17.3);
+    }
   }
 
   :root[data-theme="dark"] {
-    --color-bg: hsl(225 18% 11%);
-    --color-surface: hsl(225 16% 15%);
-    --color-text: hsl(220 18% 90%);
-    --color-muted: hsl(220 10% 64%);
-    --color-border: hsl(225 12% 26%);
-    --color-accent: hsl(255 80% 72%);
-    --color-accent-fg: hsl(225 18% 11%);
-    --shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+    /* text on --accent background (dark: light green bg → near-black text) */
+    --accent-fg: oklch(17% 0.002 17.3);
   }
 }
