@@ -49,14 +49,11 @@ Commit with: git commit -m "docs: document design system token migration"
       Live at **https://dev-journey-6iq.pages.dev** (home, /log, /notes,
       /rss.xml, /sitemap-index.xml all 200). Note: assigned subdomain is
       `dev-journey-6iq`, not `dev-journey` (slug was taken/randomized).
-- [x] Custom domain `journey.atalariq.dev` attached to the Pages project via API
-      (status `pending` — waiting on the DNS record below).
-- [ ] **DNS record (manual — wrangler's OAuth token lacks dns_records edit):**
-      Cloudflare dashboard → atalariq.dev zone → DNS → add record:
-      **CNAME · name `journey` · target `dev-journey-6iq.pages.dev` · Proxied (orange)**.
-      Once it exists, Pages HTTP-validation completes and the cert provisions
-      automatically (a few min).
-- [ ] Verify `https://journey.atalariq.dev` serves home, /log, /notes, /rss.xml; theme toggle works
+- [x] Custom domain `journey.atalariq.dev` attached to the Pages project via API.
+- [x] DNS CNAME `journey` → `dev-journey-6iq.pages.dev` (proxied) added — domain
+      status now `active`, cert provisioned.
+- [x] Verified `https://journey.atalariq.dev` serves home, /log, /notes, entry
+      pages, /rss.xml, /sitemap-index.xml (all 200 over HTTPS). 🎉 **Live.**
 
 ## ✍️ Content (whenever)
 
