@@ -44,10 +44,9 @@ this repo. Read this first, then `README.md` for the user-facing overview and
   (`date?`, `topic?`); `groupByTopic` buckets a missing topic under `'untagged'`.
   Published entries always have these fields (guaranteed by `superRefine`), so
   pages use `entry.data.title!` etc.
-- **Design tokens** (`src/styles/tokens.css`) are the single source of design
-  truth — plain CSS custom properties under `@layer reset, tokens, base,
-components, utilities`. Dark mode = `data-theme` + `localStorage` + a no-flash
-  inline bootstrap in `BaseLayout.astro`.
+- **Design tokens** are plain CSS custom properties from the **Forest** design
+  system (the `wana` repo). Dark mode = `data-theme` + `localStorage` + a
+  no-flash inline bootstrap in `BaseLayout.astro`. See **Design Tokens** below.
 
 ## Conventions
 
@@ -60,6 +59,31 @@ components, utilities`. Dark mode = `data-theme` + `localStorage` + a no-flash
   is the bar.
 - Follow existing file structure; keep files focused and single-responsibility.
 - Conventional commits.
+
+## Design Tokens
+
+Tokens come from the **Forest** design system, which lives in the **`wana`**
+repo (`~/Repos/wana`). The old `--color-*` vocabulary is fully migrated away —
+do not reintroduce it.
+
+- **`src/styles/tokens-base.css`** — Forest base, **read-only**. It is a verbatim
+  copy of `~/Repos/wana/tokens/base.css`. To update, re-copy that file; never
+  hand-edit it here. It declares `:root` **unlayered** (so base tokens beat
+  `@layer tokens` — intended: base always wins).
+- **`src/styles/tokens.css`** — imports `tokens-base.css`, then under
+  `@layer tokens` defines only **`--accent-fg`** (text color for use _on top of_
+  the `--accent` background; the one Journey-specific token not in Forest base),
+  re-lit per mode.
+- **Vocabulary** (use only these): `--bg`, `--surface`, `--overlay`, `--muted`,
+  `--text`, `--accent`, `--accent-fg`, `--success`, `--warning`, `--error`,
+  `--info`; `--font-sans`, `--font-serif`, `--font-mono`; `--step--1..--step-3`,
+  `--measure`; `--space-2xs..--space-2xl`; `--radius` (0.25rem); `--shadow`,
+  `--ring`; `--duration-fast`, `--duration-base`, `--easing`.
+- **DO NOT** add `--color-*`-prefixed vars — the migration is complete and the
+  old names are gone.
+- **CSS layer order** (declared in `src/styles/global.css`): `reset < tokens <
+base < components < utilities < unlayered`. The unlayered `tokens-base.css`
+  outranks all `@layer`s by design.
 
 ## Commands
 
