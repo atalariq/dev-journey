@@ -17,3 +17,5 @@ src/content/notes
 
 # os / editor
 .DS_Store
+/TODO.md
+/TODO-archive.md

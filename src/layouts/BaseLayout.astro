@@ -17,6 +17,10 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:image" content="https://journey.atalariq.dev/og-1200x630.png" />
     <link rel="alternate" type="application/rss+xml" title="Journey" href="/rss.xml" />
     {/* no-flash theme bootstrap: runs before paint */}
     <script is:inline>
