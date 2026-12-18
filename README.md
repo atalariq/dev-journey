@@ -3,7 +3,7 @@
 Personal digital garden — a weekly journal + structured notes — built from
 scratch with Astro. Live at **https://journey.atalariq.dev**.
 
-> GitHub repo: `atalariq/dev-journey` · local dir: `~/Repos/dev-journey` ·
+> GitHub repo: `atalariq/dev-journey` · local dir: `~/Repos/atalariq-fn/dev-journey` ·
 > CF Pages project: `dev-journey` · public domain: `journey.atalariq.dev`.
 > (The site brand is "Journey"; the repo/project identity is "dev-journey".)
 
@@ -15,8 +15,8 @@ through two git-ignored symlinks under `src/content/`:
 
 | Symlink             | Points to                | Collection |
 | ------------------- | ------------------------ | ---------- |
-| `src/content/log`   | `~/Grimoire/Logs/Weekly` | `log`      |
-| `src/content/notes` | `~/Grimoire/Notes`       | `notes`    |
+| `src/content/log`   | `~/Grimoire/logs/weekly` | `log`      |
+| `src/content/notes` | `~/Grimoire/notes`        | `notes`    |
 
 The symlink boundary is the privacy boundary: everything else in Grimoire is
 physically unreachable by the build. Within those two folders, publishing is
@@ -72,7 +72,7 @@ bun install
 bun run setup:content   # creates src/content/{log,notes} symlinks into ~/Grimoire
 ```
 
-`setup:content` requires `~/Grimoire/Logs/Weekly` and `~/Grimoire/Notes` to
+`setup:content` requires `~/Grimoire/logs/weekly` and `~/Grimoire/notes` to
 exist (override the vault location with `GRIMOIRE=/path bun run setup:content`).
 
 ## Develop
@@ -102,7 +102,7 @@ Entry slugs come from the file path (`entry.id`), so nested folders in
 ## Publish & deploy
 
 1. In `~/Grimoire`, add `publish: true` (and the required frontmatter) to a
-   note in `Notes/` or a weekly entry in `Logs/Weekly/`.
+   note in `notes/` or a weekly entry in `logs/weekly/`.
 2. From this repo:
 
    ```bash

@@ -18,5 +18,5 @@ link() {
 }
 
 mkdir -p "$ROOT/src/content"
-link "$GRIMOIRE/Logs/Weekly" "$ROOT/src/content/log"
-link "$GRIMOIRE/Notes" "$ROOT/src/content/notes"
+link "$GRIMOIRE/logs/weekly" "$ROOT/src/content/log"
+link "$GRIMOIRE/notes" "$ROOT/src/content/notes"
