@@ -41,7 +41,9 @@ const notes = defineCollection({
       updated: z.coerce.date().optional(),
       topic: z.string().optional(),
       tags: z.array(z.string()).optional(),
-      status: z.enum(["seedling", "budding", "evergreen"]).optional(),
+      status: z
+        .enum(["scaffold", "seedling", "budding", "evergreen"])
+        .optional(),
       publish: z.boolean().default(false),
     })
     .superRefine((data, ctx) => {

@@ -1,0 +1,18 @@
+[tools]
+bun = "latest"
+
+[tasks.install]
+description = "Install dependencies dengan bun"
+run = "bun install"
+
+[tasks.build]
+description = "Build situs ke dist/"
+run = "bun run build"
+
+[tasks.test]
+description = "Jalankan unit test (vitest)"
+run = "bun run test"
+
+[tasks.setup-content]
+description = "Buat symlink konten dari ~/Grimoire"
+run = "bash scripts/setup-content.sh"

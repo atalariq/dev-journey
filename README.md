@@ -68,6 +68,7 @@ docs/superpowers/              # design spec + implementation plan (history)
 ## Setup (fresh clone)
 
 ```bash
+mise install            # pasang bun sesuai mise.toml
 bun install
 bun run setup:content   # creates src/content/{log,notes} symlinks into ~/Grimoire
 ```
@@ -94,7 +95,7 @@ frontmatter-less stub notes in the vault are _excluded, not rejected_. A Zod
 - `log` (when published): `title`, `date`, `summary` required; `week`, `tags`
   optional.
 - `notes` (when published): `title`, `description`, `date`, `topic` required;
-  `updated`, `tags`, `status` (`seedling | budding | evergreen`) optional.
+  `updated`, `tags`, `status` (`scaffold | seedling | budding | evergreen`) optional.
 
 Entry slugs come from the file path (`entry.id`), so nested folders in
 `~/Grimoire/Notes` route via `[...slug]`.
