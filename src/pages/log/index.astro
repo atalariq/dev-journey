@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { onlyPublished, sortByDateDesc } from '../../lib/collections';
+import { formatDate, onlyPublished, sortByDateDesc } from '../../lib/collections';
 import ProseLayout from '../../layouts/ProseLayout.astro';
 
 const logs = sortByDateDesc(onlyPublished(await getCollection('log')));
@@ -12,8 +12,8 @@ const logs = sortByDateDesc(onlyPublished(await getCollection('log')));
       <li>
         <a href={`/log/${entry.id}/`}>{entry.data.title}</a>
         <p class="muted">
-          <time datetime={entry.data.date!.toISOString()}>
-            {entry.data.date!.toLocaleDateString('id-ID', { dateStyle: 'long' })}
+          <time datetime={entry.data.date.toISOString()}>
+            {formatDate(entry.data.date)}
           </time>
           {entry.data.summary && <> · {entry.data.summary}</>}
         </p>

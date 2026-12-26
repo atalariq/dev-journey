@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { onlyPublished, sortByDateDesc, groupByTopic } from "./collections";
+import { formatDate, onlyPublished, sortByDateDesc, groupByTopic } from "./collections";
 
 const d = (s: string) => new Date(s);
 
@@ -19,8 +19,8 @@ describe("sortByDateDesc", () => {
       { data: { date: d("2026-02-01") } },
     ];
     const out = sortByDateDesc(input);
-    expect(out.map((e) => (e.data.date as Date).getMonth())).toEqual([2, 1, 0]);
-    expect((input[0].data.date as Date).getMonth()).toBe(0); // unchanged
+    expect(out.map((e) => (e.data.date as Date).getUTCMonth())).toEqual([2, 1, 0]);
+    expect((input[0].data.date as Date).getUTCMonth()).toBe(0); // unchanged
   });
 
   it("sorts undated entries last", () => {
@@ -58,4 +58,9 @@ describe("groupByTopic", () => {
     expect(map.get("untagged")).toHaveLength(2);
     expect(map.get("webdev")).toHaveLength(1);
   });
+});
+
+it("displays the Jakarta calendar day at midnight WIB", () => {
+  expect(formatDate(d("2026-02-28T16:59:59Z"))).toBe("28 Februari 2026");
+  expect(formatDate(d("2026-02-28T17:00:00Z"))).toBe("1 Maret 2026");
 });

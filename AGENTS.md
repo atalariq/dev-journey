@@ -6,7 +6,7 @@ this repo. Read this first, then `README.md` for the user-facing overview and
 
 ## Identity & status
 
-- **Repo:** `atalariq/dev-journey` (public, code-only) · **dir:** `~/Repos/dev-journey`
+- **Repo:** `atalariq/dev-journey` (public, code-only) · **dir:** `~/Repos/atalariq/dev-journey`
 - **Site brand:** "Journey" · **domain:** `journey.atalariq.dev` · **CF Pages project:** `dev-journey`
 - The three names diverge on purpose: brand = Journey, domain = journey.atalariq.dev,
   repo/project identity = dev-journey. Don't "fix" them to match.
@@ -33,17 +33,12 @@ this repo. Read this first, then `README.md` for the user-facing overview and
   resolved to 6.x and was accepted — the Content Layer API is stable across 5→6.)
 - **Content decoupled from framework:** Grimoire = single source of truth, this
   repo = code only, symlink = the link (no copy/sync step).
-- **Publishing is opt-in** via `publish: true`. The collection schema
-  (`src/content.config.ts`) is **lenient by default** (all display fields
-  optional, `publish` defaults `false`) with a Zod `superRefine` that enforces
-  required fields **only when published**. This is deliberate: the vault has
-  many frontmatter-less stubs that must be _excluded, not rejected_ — do not
-  make fields required at the top level or the build will crash on stubs.
-- Because schema fields are optional, the pure helpers in
-  `src/lib/collections.ts` are generic over **optional** shapes
-  (`date?`, `topic?`); `groupByTopic` buckets a missing topic under `'untagged'`.
-  Published entries always have these fields (guaranteed by `superRefine`), so
-  pages use `entry.data.title!` etc.
+- **Publishing is opt-in** via `publish: true`. The schemas in
+  `src/lib/content-schema.ts` discard draft metadata before field validation.
+  Published entries require nonblank text and valid dates. `onlyPublished`
+  narrows the data type for pages. Display dates use `Asia/Jakarta`.
+- The build checks both vault directories (`~/Grimoire/logs/weekly` and
+  `~/Grimoire/notes`) and requires a published detail page in each collection.
 - **Design tokens** are plain CSS custom properties from the **Forest** design
   system (the `wana` repo). Dark mode = `data-theme` + `localStorage` + a
   no-flash inline bootstrap in `BaseLayout.astro`. See **Design Tokens** below.
@@ -55,19 +50,18 @@ this repo. Read this first, then `README.md` for the user-facing overview and
   test without the Astro runtime.
 - **Astro components** are verified by `bun run build` + `bunx astro check`
   (build is the meaningful gate for static rendering), not unit tests.
-- `bunx astro check` reports ~25 **benign** Zod deprecation _hints_ — 0 errors
-  is the bar.
+- Require zero errors, warnings and hints from `bunx astro check`.
 - Follow existing file structure; keep files focused and single-responsibility.
 - Conventional commits.
 
 ## Design Tokens
 
 Tokens come from the **Forest** design system, which lives in the **`wana`**
-repo (`~/Repos/wana`). The old `--color-*` vocabulary is fully migrated away —
+repo (`~/Repos/fn/wana`). The old `--color-*` vocabulary is fully migrated away —
 do not reintroduce it.
 
 - **`src/styles/tokens-base.css`** — Forest base, **read-only**. It is a verbatim
-  copy of `~/Repos/wana/tokens/base.css`. To update, re-copy that file; never
+  copy of `~/Repos/fn/wana/tokens/base.css`. To update, re-copy that file; never
   hand-edit it here. It declares `:root` **unlayered** (so base tokens beat
   `@layer tokens` — intended: base always wins).
 - **`src/styles/tokens.css`** — imports `tokens-base.css`, then under
@@ -94,11 +88,11 @@ bunx astro check
 bun run deploy                         # build + wrangler pages deploy (CF project: dev-journey)
 ```
 
-## Content schema (authoritative: src/content.config.ts)
+## Content schema (authoritative: src/lib/content-schema.ts)
 
 - `log` (published requires): `title`, `date`, `summary`; optional `week`, `tags`.
 - `notes` (published requires): `title`, `description`, `date`, `topic`;
-  optional `updated`, `tags`, `status` = `seedling | budding | evergreen`.
+  optional `updated`, `tags`, `status` = `scaffold | seedling | budding | evergreen`.
 - Slugs = `entry.id` (file path); nested note folders route via `[...slug]`.
 
 ## What's done / what's next
@@ -114,4 +108,4 @@ bun run deploy                         # build + wrangler pages deploy (CF proje
 
 - Design spec: `docs/superpowers/specs/2026-06-19-journey-digital-garden-design.md`
 - Implementation plan: `docs/superpowers/plans/2026-06-19-journey-mvp.md`
-- Publishing flow is also documented in `~/Grimoire/CLAUDE.md` / `HOME.md`.
+- Publishing flow is also documented in `~/Grimoire/AGENTS.md` / `HOME.md`.

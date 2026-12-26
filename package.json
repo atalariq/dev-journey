@@ -7,12 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "bash scripts/verify-content.sh --pre-build && astro build && bash scripts/verify-content.sh --post-build",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
     "setup:content": "bash scripts/setup-content.sh",
-    "deploy": "astro build && wrangler pages deploy dist --project-name=dev-journey"
+    "deploy": "bun run build && wrangler pages deploy dist --project-name=dev-journey"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",

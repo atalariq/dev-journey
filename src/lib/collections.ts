@@ -1,8 +1,10 @@
 /** Keep only opt-in published entries. */
 export function onlyPublished<T extends { data: { publish: boolean } }>(
   entries: T[],
-): T[] {
-  return entries.filter((e) => e.data.publish === true);
+) {
+  return entries.filter(
+    (entry): entry is T & { data: { publish: true } } => entry.data.publish === true,
+  );
 }
 
 /** Newest first. Non-mutating. */
@@ -27,4 +29,13 @@ export function groupByTopic<T extends { data: { topic?: string } }>(
     else map.set(key, [entry]);
   }
   return map;
+}
+
+const editorialDate = new Intl.DateTimeFormat("id-ID", {
+  dateStyle: "long",
+  timeZone: "Asia/Jakarta",
+});
+
+export function formatDate(date: Date): string {
+  return editorialDate.format(date);
 }
