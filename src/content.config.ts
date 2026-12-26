@@ -8,7 +8,7 @@ const log = defineCollection({
 });
 
 const notes = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
+  loader: glob({ pattern: ["**/*.md", "!refs/**"], base: "./src/content/notes" }),
   schema: notesSchema,
 });
 
