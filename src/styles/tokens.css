@@ -2,19 +2,19 @@
 
 @layer tokens {
   :root {
-    /* text on --accent background (light: dark green bg → white text) */
-    --accent-fg: oklch(99% 0.016 95.2);
+    /* text on --accent background (Sietch Light: #f4f0e7 on #9b540e) */
+    --accent-fg: oklch(95.5% 0.012 85);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      /* text on --accent background (dark: light green bg → near-black text) */
-      --accent-fg: oklch(17% 0.002 17.3);
+      /* text on --accent background (Dune Dark: #232c2f on #f29e5b) */
+      --accent-fg: oklch(28.5% 0.014 225);
     }
   }
 
   :root[data-theme="dark"] {
-    /* text on --accent background (dark: light green bg → near-black text) */
-    --accent-fg: oklch(17% 0.002 17.3);
+    /* text on --accent background (Dune Dark: #232c2f on #f29e5b) */
+    --accent-fg: oklch(28.5% 0.014 225);
   }
 }

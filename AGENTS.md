@@ -39,9 +39,10 @@ this repo. Read this first, then `README.md` for the user-facing overview and
   narrows the data type for pages. Display dates use `Asia/Jakarta`.
 - The build checks both vault directories (`~/Grimoire/logs/weekly` and
   `~/Grimoire/notes`) and requires a published detail page in each collection.
-- **Design tokens** are plain CSS custom properties from the **Forest** design
-  system (the `wana` repo). Dark mode = `data-theme` + `localStorage` + a
-  no-flash inline bootstrap in `BaseLayout.astro`. See **Design Tokens** below.
+- **Design tokens** are plain CSS custom properties from the **Wana** palette
+  ("Dune Dark" / "Sietch Light", canonical source `~/Repos/fn/wana/`). Dark mode
+  = `data-theme` + `localStorage` + a no-flash inline bootstrap in
+  `BaseLayout.astro`. See **Design Tokens** below.
 
 ## Conventions
 
@@ -56,17 +57,18 @@ this repo. Read this first, then `README.md` for the user-facing overview and
 
 ## Design Tokens
 
-Tokens come from the **Forest** design system, which lives in the **`wana`**
-repo (`~/Repos/fn/wana`). The old `--color-*` vocabulary is fully migrated away —
-do not reintroduce it.
+Tokens come from the **Wana** palette ("Dune Dark" / "Sietch Light"), whose
+canonical source lives in `~/Repos/fn/wana/` (`wana-dark.json`,
+`wana-light.json`). The old `--color-*` vocabulary is fully migrated away — do
+not reintroduce it.
 
-- **`src/styles/tokens-base.css`** — Forest base, **read-only**. It is a verbatim
-  copy of `~/Repos/fn/wana/tokens/base.css`. To update, re-copy that file; never
-  hand-edit it here. It declares `:root` **unlayered** (so base tokens beat
-  `@layer tokens` — intended: base always wins).
+- **`src/styles/tokens-base.css`** — Wana base tokens (Sietch Light default,
+  Dune Dark for dark mode), derived from `~/Repos/fn/wana/wana-{light,dark}.json`.
+  It declares `:root` **unlayered** (so base tokens beat `@layer tokens` —
+  intended: base always wins).
 - **`src/styles/tokens.css`** — imports `tokens-base.css`, then under
   `@layer tokens` defines only **`--accent-fg`** (text color for use _on top of_
-  the `--accent` background; the one Journey-specific token not in Forest base),
+  the `--accent` background; the one Journey-specific token not in Wana base),
   re-lit per mode.
 - **Vocabulary** (use only these): `--bg`, `--surface`, `--overlay`, `--muted`,
   `--text`, `--accent`, `--accent-fg`, `--success`, `--warning`, `--error`,
