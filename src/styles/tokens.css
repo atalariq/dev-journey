@@ -2,7 +2,7 @@
 
 @layer tokens {
   :root {
-    /* text on --accent background (Sietch Light: #f4f0e7 on #9b540e) */
+    /* text on --accent background (Sietch Light: #f4f0e7 on #985108) */
     --accent-fg: oklch(95.5% 0.012 85);
   }
 

@@ -17,10 +17,10 @@
   --overlay: oklch(88% 0.015 82); /* #dcd7cd  */
   --muted: oklch(48% 0.012 70); /* #625d56  — 5.75:1 AA  */
   --text: oklch(22% 0.012 60); /* #1f1915  — 15.21:1 AAA */
-  --accent: oklch(52% 0.12 57); /* #9b540e  — 5.03:1 AA  */
-  --success: oklch(50% 0.09 132); /* #506e35  — 5.10:1 AA  */
-  --warning: oklch(52% 0.1 83); /* #856313  — 4.88:1 AA  */
-  --error: oklch(50% 0.14 28); /* #a43c33  — 5.65:1 AA  */
+  --accent: oklch(51.0% 0.120 57); /* #985108  — 5.25:1 AA  */
+  --success: oklch(49.5% 0.090 132); /* #4e6c34  — 5.25:1 AA  */
+  --warning: oklch(50.5% 0.100 83); /* #805e0b  — 5.24:1 AA  */
+  --error: oklch(46.0% 0.140 28); /* #972f27  — 6.71:1 AA  */
   --info: oklch(48% 0.08 243); /* #316287  — 5.68:1 AA  */
 
   /* ── Typography ─────────────────────────────────────────────────── */
@@ -69,12 +69,12 @@
     --bg: oklch(28.5% 0.014 225); /* #232c2f  */
     --surface: oklch(32.5% 0.015 222); /* #2c363a  */
     --overlay: oklch(36.5% 0.016 220); /* #354144  */
-    --muted: oklch(73% 0.02 190); /* #9aacaa  — 6.03:1 AA  */
+    --muted: oklch(73.5% 0.020 190); /* #9caeac  — 6.15:1 AA  */
     --text: oklch(87.5% 0.045 82); /* #e5d4b5  — 9.79:1 AAA */
     --accent: oklch(77% 0.13 58); /* #f29e5b  — 6.68:1 AA  */
     --success: oklch(76% 0.09 135); /* #98be84  — 6.86:1 AA  */
     --warning: oklch(83% 0.11 85); /* #e8c270  — 8.43:1 AAA */
-    --error: oklch(70% 0.13 30); /* #e47d6d  — 5.07:1 AA  */
+    --error: oklch(71.0% 0.130 30); /* #e78070  — 5.24:1 AA  */
     --info: oklch(74% 0.08 245); /* #80b1da  — 6.26:1 AA  */
   }
 }
@@ -85,12 +85,12 @@
   --bg: oklch(28.5% 0.014 225); /* #232c2f */
   --surface: oklch(32.5% 0.015 222); /* #2c363a */
   --overlay: oklch(36.5% 0.016 220); /* #354144 */
-  --muted: oklch(73% 0.02 190); /* #9aacaa */
+  --muted: oklch(73.5% 0.020 190); /* #9caeac */
   --text: oklch(87.5% 0.045 82); /* #e5d4b5 */
   --accent: oklch(77% 0.13 58); /* #f29e5b */
   --success: oklch(76% 0.09 135); /* #98be84 */
   --warning: oklch(83% 0.11 85); /* #e8c270 */
-  --error: oklch(70% 0.13 30); /* #e47d6d */
+  --error: oklch(71.0% 0.130 30); /* #e78070 */
   --info: oklch(74% 0.08 245); /* #80b1da */
 }
 
@@ -101,10 +101,10 @@
   --overlay: oklch(88% 0.015 82); /* #dcd7cd */
   --muted: oklch(48% 0.012 70); /* #625d56 */
   --text: oklch(22% 0.012 60); /* #1f1915 */
-  --accent: oklch(52% 0.12 57); /* #9b540e */
-  --success: oklch(50% 0.09 132); /* #506e35 */
-  --warning: oklch(52% 0.1 83); /* #856313 */
-  --error: oklch(50% 0.14 28); /* #a43c33 */
+  --accent: oklch(51.0% 0.120 57); /* #985108 */
+  --success: oklch(49.5% 0.090 132); /* #4e6c34 */
+  --warning: oklch(50.5% 0.100 83); /* #805e0b */
+  --error: oklch(46.0% 0.140 28); /* #972f27 */
   --info: oklch(48% 0.08 243); /* #316287 */
 }
 
