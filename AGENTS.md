@@ -40,7 +40,7 @@ this repo. Read this first, then `README.md` for the user-facing overview and
 - The build checks both vault directories (`~/Grimoire/logs/weekly` and
   `~/Grimoire/notes`) and requires a published detail page in each collection.
 - **Design tokens** are plain CSS custom properties from the **Wana** palette
-  ("Dune Dark" / "Sietch Light", canonical source `~/Repos/fn/wana/`). Dark mode
+  ("Dune Dark" / "Sietch Light", canonical source `~/Repos/atalariq/wana/palette/`). Dark mode
   = `data-theme` + `localStorage` + a no-flash inline bootstrap in
   `BaseLayout.astro`. See **Design Tokens** below.
 
@@ -58,12 +58,12 @@ this repo. Read this first, then `README.md` for the user-facing overview and
 ## Design Tokens
 
 Tokens come from the **Wana** palette ("Dune Dark" / "Sietch Light"), whose
-canonical source lives in `~/Repos/fn/wana/` (`wana-dark.json`,
+canonical source lives in `~/Repos/atalariq/wana/palette/` (`wana-dark.json`,
 `wana-light.json`). The old `--color-*` vocabulary is fully migrated away — do
 not reintroduce it.
 
 - **`src/styles/tokens-base.css`** — Wana base tokens (Sietch Light default,
-  Dune Dark for dark mode), derived from `~/Repos/fn/wana/wana-{light,dark}.json`.
+  Dune Dark for dark mode), derived from `~/Repos/atalariq/wana/palette/wana-{light,dark}.json`.
   It declares `:root` **unlayered** (so base tokens beat `@layer tokens` —
   intended: base always wins).
 - **`src/styles/tokens.css`** — imports `tokens-base.css`, then under
