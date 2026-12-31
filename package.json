@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "bash scripts/verify-content.sh --pre-build && astro build && bash scripts/verify-content.sh --post-build",
+    "build": "bash scripts/verify-content.sh --pre-build && astro build && bash scripts/verify-content.sh --post-build && bun scripts/check-private.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
