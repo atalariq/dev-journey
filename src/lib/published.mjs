@@ -9,8 +9,12 @@ export const walk = (dir) =>
         .map((file) => relative(dir, join(file.parentPath, file.name)))
     : [];
 
-export const isPublished = (markdown) =>
-  /^publish:[ \t]*true[ \t]*$/m.test(markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "");
+/** Reads the flag from the frontmatter only, even when that is empty. */
+export function isPublished(markdown) {
+  const [first, ...rest] = markdown.split(/\r?\n/);
+  const end = rest.findIndex((line) => /^---\s*$/.test(line));
+  return /^---\s*$/.test(first) && end > 0 && rest.slice(0, end).some((line) => /^publish:[ \t]*true[ \t]*$/.test(line));
+}
 
 /**
  * Glob patterns that match only the notes marked `publish: true`. Astro copies
